@@ -2,6 +2,17 @@ import { personalInfo, skills } from '@/data/portfolio';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { cn } from '@/lib/utils';
 import { Code2, Palette, Server, Wrench } from 'lucide-react';
+import type { IconType } from 'react-icons';
+import {
+  SiJavascript,
+  SiTypescript,
+  SiHtml5,
+  SiReact,
+  SiNodedotjs,
+  SiGit,
+  SiGithub,
+  SiPostman,
+} from 'react-icons/si';
 
 const categoryIcons = {
   frontend: Code2,
@@ -22,6 +33,18 @@ const categoryColors = {
   backend: 'from-green-500/10 to-emerald-500/10',
   tools: 'from-purple-500/10 to-pink-500/10',
   other: 'from-orange-500/10 to-yellow-500/10',
+};
+
+const skillIcons: Record<string, IconType> = {
+  JavaScript: SiJavascript,
+  TypeScript: SiTypescript,
+  HTML: SiHtml5,
+  CSS: SiHtml5,
+  React: SiReact,
+  'Node.js': SiNodedotjs,
+  'APIs REST': SiPostman,
+  Git: SiGit,
+  GitHub: SiGithub,
 };
 
 export function About() {
@@ -67,32 +90,28 @@ export function About() {
             <h3 className="text-2xl font-bold mb-6 text-primary">🚀 Minha História</h3>
             <div className="space-y-4 text-muted-foreground leading-relaxed text-base">
               <p>
-                Minha jornada como desenvolvedor começou cedo, movida pela curiosidade em entender como as coisas funcionam por trás das telas.<br /><br />
-                Tenho 16 anos, moro no Rio Grande do Sul – Brasil, e sou autodidata, estudando programação e tecnologia de forma contínua há cerca de 3 anos.
+                Comecei na área de tecnologia aos 16 anos, movido pela curiosidade de entender como as coisas funcionam por trás das telas e como ideias viram produtos reais.<br /><br />
+                Sou de Fortaleza, Ceará, e desde então venho estudando desenvolvimento web de forma consistente, sempre buscando evoluir como profissional e como pessoa.
               </p>
 
               <p>
-                Ao longo desse período, adquiri experiência com Python, JavaScript e TypeScript,<br />
-                além de frameworks como Vue, React e Next.js, dominando também HTML e CSS.<br /><br />
-                Já atuei como freelancer em diferentes projetos, como automações, web scrapers, criação de sites e desenvolvimento de bots de Discord —<br />
-                meu primeiro trabalho na área foi aos 14 anos.
+                Antes de entrar de vez no desenvolvimento, atuei como designer, criando artes e materiais visuais utilizando Photoshop.<br />
+                Essa base em design me ajuda até hoje a construir interfaces mais bonitas, funcionais e focadas na experiência do usuário.<br /><br />
+                Com o tempo, fui migrando totalmente para o código e encontrei no desenvolvimento Full Stack o equilíbrio perfeito entre lógica, criatividade e solução de problemas.
               </p>
 
               <p>
-                Atualmente, meu principal foco está na área de Cybersecurity,<br />
-                onde estudo fundamentos como TCP/IP, protocolos de rede, Modelo OSI, Linux,<br />
-                noções iniciais de kernel e criação de scripts.<br /><br />
-                Também possuo experiência na criação de APIs com FastAPI e na implementação de soluções com IA,<br />
-                que utilizo como apoio ao desenvolvimento, não como substituição.<br /><br />
-                Acredito em código limpo, automação eficiente e aprendizado constante<br />
-                como base para construir soluções escaláveis e bem estruturadas.
+                Hoje trabalho com JavaScript, TypeScript, React, Node.js, HTML, CSS, Git, GitHub e APIs REST,<br />
+                sempre focado em escrever código limpo, organizado e de fácil manutenção.<br /><br />
+                Me considero uma pessoa comprometida, responsável e competente, que gosta de entender o contexto do projeto,<br />
+                propor soluções e entregar resultados com qualidade e profissionalismo.
               </p>
             </div>
 
             {/* Stats with enhanced styling */}
             <div className="grid grid-cols-3 gap-4 mt-10">
               {[
-                { value: '3+', label: 'Anos de Código' },
+                { value: '2+', label: 'Anos de Código' },
                 { value: '20+', label: 'Projetos' },
                 { value: '100%', label: 'Dedicação' },
               ].map((stat, index) => (
@@ -156,7 +175,14 @@ export function About() {
                           )}
                         >
                           <span className="mr-2 text-base group-hover:scale-125 inline-block transition-transform">
-                            {skill.icon}
+                            {(() => {
+                              const SkillIcon = skillIcons[skill.name];
+                              return SkillIcon ? (
+                                <SkillIcon className="w-5 h-5" />
+                              ) : (
+                                <span>{skill.icon}</span>
+                              );
+                            })()}
                           </span>
                           <span className="font-medium group-hover:text-primary transition-colors">
                             {skill.name}

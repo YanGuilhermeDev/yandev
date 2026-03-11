@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import emailjs from '@emailjs/browser';
 
 import { personalInfo, socialLinks } from '@/data/portfolio';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
@@ -8,11 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Send, Mail, MapPin, Loader2, Github, Linkedin, Twitter } from 'lucide-react';
-
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
+import { Send, Mail, MapPin, Loader2, Github, Linkedin, Twitter, Phone } from 'lucide-react';
 
 const socialIcons = {
   github: Github,
@@ -50,28 +45,25 @@ export function Contact() {
     setIsSubmitting(true);
 
     try {
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
-        PUBLIC_KEY
+      const whatsappNumber = '5585992647423';
+      const text = encodeURIComponent(
+        `Olá Yan! 👋\n\nNome: ${formData.name}\nEmail: ${formData.email}\n\nMensagem:\n${formData.message}`
       );
+      const url = `https://wa.me/${whatsappNumber}?text=${text}`;
+
+      window.open(url, '_blank');
 
       toast({
-        title: 'Mensagem enviada!',
-        description: 'Obrigado pelo contato. Responderei em breve!',
+        title: 'WhatsApp aberto!',
+        description: 'Sua mensagem foi preparada no WhatsApp. É só enviar por lá. 😊',
       });
 
       setFormData({ name: '', email: '', message: '' });
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('WhatsApp error:', error);
       toast({
-        title: 'Erro ao enviar',
-        description: 'Ocorreu um erro. Por favor, tente novamente.',
+        title: 'Erro ao abrir WhatsApp',
+        description: 'Ocorreu um erro ao tentar abrir o WhatsApp. Por favor, tente novamente.',
         variant: 'destructive',
       });
     } finally {
@@ -110,9 +102,13 @@ export function Contact() {
 
             <div className="space-y-4 mb-8">
               <div className="flex items-center gap-3">
-                <Mail size={18} className="text-primary" />
-                <a href={`mailto:${personalInfo.email}`}>
-                  {personalInfo.email}
+                <Phone size={18} className="text-primary" />
+                <a
+                  href="https://wa.me/5585992647423"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  +55 (85) 99264-7423
                 </a>
               </div>
               <div className="flex items-center gap-3">

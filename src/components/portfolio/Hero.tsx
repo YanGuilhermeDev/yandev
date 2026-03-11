@@ -2,7 +2,7 @@ import { personalInfo } from '@/data/portfolio';
 import { scrollToSection } from '@/hooks/useActiveSection';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { cn } from '@/lib/utils';
-import { ArrowDown, Mail, MapPin } from 'lucide-react';
+import { ArrowDown, Mail, MapPin, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function Hero() {
@@ -125,19 +125,27 @@ export function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                onClick={() => scrollToSection('contact')}
+                onClick={() => {
+                  const whatsappNumber = '5585992647423';
+                  const text = encodeURIComponent('Olá Yan, vi seu portfólio e gostaria de conversar.');
+                  const url = `https://wa.me/${whatsappNumber}?text=${text}`;
+                  window.open(url, '_blank');
+                }}
                 className="group"
               >
-                Entrar em Contato
-                <Mail size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                Falar no WhatsApp
+                <Phone size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Enhanced scroll indicator - positioned outside section-container */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-fade-in z-20" style={{ animationDelay: '0.8s' }}>
+      {/* Enhanced scroll indicator - desktop only */}
+      <div
+        className="hidden md:block absolute bottom-12 left-1/2 -translate-x-1/2 animate-fade-in z-20"
+        style={{ animationDelay: '0.8s' }}
+      >
         <button
           onClick={() => scrollToSection('about')}
           className="flex flex-col items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"

@@ -1,20 +1,11 @@
-import { useState } from 'react';
-import { projects, projectCategories } from '@/data/portfolio';
+import { projects } from '@/data/portfolio';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { cn } from '@/lib/utils';
 import { ProjectCard } from './ProjectCard';
-import { Button } from '@/components/ui/button';
 
 export function Projects() {
   const { ref, isVisible } = useScrollAnimation();
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [showAll, setShowAll] = useState(false);
-
-  const filteredProjects = projects.filter(
-    (project) => activeCategory === 'all' || project.category === activeCategory
-  );
-
-  const displayedProjects = showAll ? filteredProjects : filteredProjects.slice(0, 6);
+  const displayedProjects = projects;
 
   return (
     <section id="projects" className="py-24 md:py-32 relative overflow-hidden">
@@ -37,32 +28,6 @@ export function Projects() {
           </p>
         </div>
 
-        {/* Category filters with enhanced styling */}
-        <div
-          className={cn(
-            'flex flex-wrap justify-center gap-3 mb-16 opacity-0',
-            isVisible && 'animate-fade-up stagger-1'
-          )}
-        >
-          {projectCategories.map((category) => (
-            <Button
-              key={category.id}
-              variant={activeCategory === category.id ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => {
-                setActiveCategory(category.id);
-                setShowAll(false);
-              }}
-              className={cn(
-                'transition-all duration-200 font-semibold',
-                activeCategory === category.id && 'shadow-glow ring-2 ring-primary/50'
-              )}
-            >
-              {category.label}
-            </Button>
-          ))}
-        </div>
-
         {/* Projects grid with animation */}
         <div 
           className={cn(
@@ -80,24 +45,6 @@ export function Projects() {
           ))}
         </div>
 
-        {/* Show more button */}
-        {filteredProjects.length > 6 && (
-          <div
-            className={cn(
-              'flex justify-center opacity-0',
-              isVisible && 'animate-fade-up stagger-4'
-            )}
-          >
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => setShowAll(!showAll)}
-              className="font-semibold hover:shadow-glow"
-            >
-              {showAll ? '↑ Mostrar Menos' : `Ver Todos (${filteredProjects.length})`}
-            </Button>
-          </div>
-        )}
       </div>
     </section>
   );
